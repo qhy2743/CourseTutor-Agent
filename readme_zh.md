@@ -2,21 +2,9 @@
 
 CourseTutor-Agent 是一款面向**数据结构与算法**和**计算机操作系统**的课程助教。你可以用内置的 30 个模拟学生账号做题、查看错题和学习报告，也可以接入阿里云百炼，向助教提问并查看教材出处。
 
-**第一次使用，建议先完成第 1～3 步，提交一道题。** 这部分只用本地数据，无需 API Key。想体验教材问答和连续追问，再完成第 4 步。
-
-| 想使用的功能 | 需要准备 |
-| --- | --- |
-| 专项练习、判题、查看解析、原题重练、学习统计 | Python 环境和项目附带的 SQLite 示例库 |
-| 智能对话、错题讲解、个性化复习计划 | 再配置百炼 API Key 和可用的对话模型 |
-| 检索教材、查看书名与 PDF 页码 | 再用两本 OCR 教材构建本地 Chroma 向量库。提问时也要调用向量模型 |
+注：本项目中的学生信息是虚拟构建的，不存在信息泄露问题。
 
 ## 1. 打开项目并安装依赖
-
-以下命令使用 **Linux、Bash 和 Python 3.12**。Windows 用户可以在 WSL 2 的 Ubuntu 终端中执行。教材建库脚本依赖 `fcntl` 和 GNU `stat`，建议把项目放在 Linux 本地磁盘上。
-
-下载并解压项目，在包含 `app.py`、`agent/`、`config/` 和 `database/` 的目录中打开终端。后续命令都在这个目录执行。若下载的文件夹叫 `CourseTutor-Agent-main`，就进入该文件夹。
-
-先选择一种方式创建隔离环境。
 
 **使用 Python 自带的 venv**
 
@@ -49,69 +37,81 @@ python -m pip check
 
 如果最后一行显示 `No broken requirements found.`，可以启动应用。
 
-## 2. 第一次启动
+## 2. 项目文件指南
 
-确认项目里有 [database/tutor.sqlite3](database/tutor.sqlite3)，然后运行以下命令。
-
-```bash
-python -m streamlit run app.py
+```graphql
+.
+├── app.py                                   # Streamlit 入口，选择学生、课程和功能页面
+├── readme_zh.md                             # 中文使用指南
+├── .streamlit/                              # Streamlit 配置
+│   └── config.toml                          # 全局主题与配色
+├── ui/                                      # 学生端界面
+│   ├── course_views.py                      # 知识问答、专项练习、我的错题和学习报告
+│   └── styles.css                           # 页面布局与组件样式
+├── agent/                                   # 助教的对话与教学逻辑
+│   ├── react_agent.py                       # 管理多轮对话，调用模型和工具，流式返回回复
+│   ├── state.py                             # 保存会话状态、当前题目和练习进度
+│   ├── teaching.py                          # 根据档案、错题和学习统计选择复习内容
+│   └── tools/                               # 助教可调用的工具
+│       ├── agent_tools.py                   # 封装教材检索、抽题、判题和学习查询
+│       └── middleware.py                    # 整理对话上下文，校验工具参数并处理异常
+├── model/                                   # 模型接入
+│   └── factory.py                           # 按需创建对话模型和向量模型
+├── config/                                  # 项目运行配置
+│   ├── agent.yml                            # 运行库路径与默认学生编号
+│   ├── rag.yml                              # 对话模型与向量模型名称
+│   ├── chroma.yml                           # 分块、向量建库和检索参数
+│   ├── textbook.yaml                        # 课程、教材与 PDF 文件的对应关系
+│   ├── textbook_headings.yaml               # 教材章节起始页与标题校正规则
+│   └── prompts.yml                          # 各类提示词的文件路径
+├── prompts/                                 # 模型提示词
+│   ├── course_prompt.txt                    # 助教角色、辅导范围和工具使用规则
+│   ├── report_prompt.txt                    # 学习报告与复习建议的生成要求
+│   └── rag_summarize.txt                    # 根据教材片段生成回答的要求
+├── data/                                    # 课程数据与教材
+│   ├── README.md                            # 数据字段与表间关系说明
+│   ├── questions/                           # 两门课程的 JSON 题库
+│   │   ├── data_structure_questions.json    # 数据结构题库
+│   │   └── operating-system-questions.json  # 操作系统题库
+│   ├── external/                            # 用于初始化 SQLite 的六张 CSV 表
+│   │   ├── student.csv                      # 模拟学生档案
+│   │   ├── course.csv                       # 课程信息
+│   │   ├── knowledge_point.csv              # 章节与知识点层级
+│   │   ├── question_knowledge.csv           # 题目与知识点的对应关系
+│   │   ├── answer_record.csv                # 初始作答记录
+│   │   └── study_record.csv                 # 初始知识点掌握度与学习进度
+│   ├── textbooks/                           # 两门课程经过 OCR 处理的教材 PDF
+│   └── processed/                           # 教材预处理结果
+│       ├── textbook_chunks.jsonl            # 导出的教材文本块与来源信息
+│       └── chunk_quality.json               # 分块质量报告
+├── database/                                # SQLite 数据库与练习业务逻辑
+│   ├── README.md                            # 数据库构建、校验和备份说明
+│   ├── build_db.py                          # 校验并导入 JSON 和 CSV，生成数据库与同步报告
+│   ├── practice.py                          # 查询档案、抽题判题、保存作答和统计学习表现
+│   ├── test_database.py                     # 验证建库、数据关联和练习功能
+│   └── tutor.sqlite3                        # 示例库，默认首次启动时复制为运行库
+├── rag/                                     # 教材预处理、向量建库与检索
+│   ├── build_vector.py                      # 读取 PDF，清洗文本并导出分块
+│   ├── section_splitter.py                  # 识别章节标题，跟踪跨页正文所属章节
+│   ├── chunk_quality.py                     # 检查原文覆盖情况、分块长度与章节编号
+│   ├── build_vector_db.py                   # 分批生成向量，写入并校验 Chroma 向量库
+│   ├── vector_store.py                      # 加载已发布的向量库并创建检索器
+│   └── rag_service.py                       # 按课程检索教材，整理原文和页码
+├── chroma_db                                # 指向本机 Chroma 向量库目录的符号链接
+├── utils/                                   # 公共工具函数
+│   ├── config_handler.py                    # 读取 YAML 配置
+│   ├── file_handler.py                      # 逐页读取 PDF，提取来源信息并计算文件摘要
+│   ├── logger_handler.py                    # 配置终端日志和按日期保存的日志文件
+│   ├── path_tool.py                         # 定位项目根目录并解析文件路径
+│   ├── prompt_loader.py                     # 加载提示词文件
+│   └── text_cleaner.py                      # 清理 OCR 水印、页眉页脚和异常换行
+├── image/readme/                            # 项目说明文档配图
+└── logs/                                    # 应用运行日志
 ```
 
-保持终端运行，在浏览器中打开终端显示的 **Local URL**，通常为 [http://localhost:8501](http://localhost:8501)。按 `Ctrl+C` 可以停止服务。
+## 3. 运行示例
 
-首次启动时，应用会把示例库复制到当前用户的 `~/.local/share/course-tutor/tutor.sqlite3`。后续启动会复用这份运行库，新的作答记录也保存在这里。示例账号已经带有模拟练习记录，因此第一次打开学习报告就能看到数据。
-
-> 左侧的学生选择器用于切换模拟账号。使用同一套运行库的人可以选择其中任意账号，适合本地体验和教学演示。
-
-## 3. 先完成一次练习
-
-1. 在左侧选择 **S001 陈思远**，课程选择 **计算机操作系统**。
-2. 打开 **专项练习**，章节选择 **第二部分 进程管理**，知识点选择 **死锁原理与处理**，题目数量设为 **3**。
-3. 点击 **开始练习**，选择一个答案并点击 **提交答案**。查看参考答案和解析，再点击 **下一题**。
-4. 打开 **我的错题**，按知识点筛选历史错误作答。点击 **重新练习** 可以重做原题。后来答对的题目仍保留历史错题记录。
-5. 打开 **学习报告**，查看累计作答、已练题目、正确率和章节掌握度。薄弱点默认取作答至少 3 次、正确率低于 60% 的知识点，最多展示 5 项。
-
-每次可选 1～20 道题。遇到题量不足时，页面会显示实际抽到的数量。切换课程后，当前浏览器会话会分别保留两门课的聊天和练习进度。切换学生会清空页面里的会话状态，已提交的成绩保存在 SQLite 中。
-
-## 4. 启用智能问答和教材检索
-
-先在运行 Streamlit 的终端按 `Ctrl+C`，保持 Python 环境已激活。
-
-### 4.1 配置百炼 API Key
-
-在[阿里云百炼控制台](https://bailian.console.aliyun.com/)创建 API Key。请确认密钥所属地域、模型权限与 SDK 接入地域匹配，详见[阿里云百炼 API Key 指南](https://help.aliyun.com/zh/model-studio/get-api-key)。
-
-项目从 [config/rag.yml](config/rag.yml) 读取模型名。当前对话模型配置为 `qwen3.7-max`，向量模型配置为 `text-embedding-v4`。如果账号无法使用配置中的对话模型，请把 `chat_model_name` 改为该地域已开通、支持工具调用的通义千问模型。
-
-在 Bash 中逐行运行。执行第一行后粘贴密钥并按回车，输入时屏幕会隐藏密钥。
-
-```bash
-read -r -s -p "请输入百炼 API Key " DASHSCOPE_API_KEY
-echo
-export DASHSCOPE_API_KEY
-```
-
-密钥只在当前终端及其启动的程序中生效。请勿把真实密钥写进代码、配置文件或提交到仓库。模型请求会向百炼发送相应的教材文本、问题或生成回答所需的学习数据，可能产生 API 费用。
-
-### 4.2 准备教材和存储目录
-
-在 [data/textbooks/](data/textbooks/) 确认有两本带可提取文字层的 PDF。
-
-- `《数据结构（C语言版）》严蔚敏 吴伟民_OCR.pdf`
-- `《计算机操作系统（第四版）》汤小丹_OCR.pdf`
-
-若下载包缺少教材，请自行准备有权使用的对应版本。文件名和空格要与 [config/textbook.yaml](config/textbook.yaml) 一致。更换教材版本或 PDF 页序时，还需核对 [config/textbook_headings.yaml](config/textbook_headings.yaml) 中的章节起始页。
-
-项目里的 `chroma_db` 可能是指向原开发机器的软链接。请显式指定自己机器上的本地目录，建库和启动应用时使用相同的值。
-
-```bash
-export COURSE_TUTOR_CHROMA_DIR="$HOME/.local/share/course-tutor/chroma_db"
-python -m rag.build_vector_db --dry-run
-```
-
-预演会读取、清洗和分块两本教材，输出各自的页数、文本块数量和目标目录。此过程无需密钥，也不会调用向量模型。建库脚本直接读取 PDF，已有的 `textbook_chunks.jsonl` 只是分块结果的导出文件。
-
-### 4.3 建库并重新启动
+### 3.1 建库并重新启动
 
 确认预演结果中两门课都有文本块，再正式建库。
 
@@ -127,52 +127,36 @@ python -m streamlit run app.py
 
 如果建库中断，重新执行普通建库命令即可续建。更换向量模型后需要重新建库。只有确定要重新计算全部向量时才使用 `python -m rag.build_vector_db --rebuild`。
 
-### 4.4 试一次连续问答
+### 3.2 知识问答与专项练习功能展示
+
+试一次连续问答
 
 选择 **计算机操作系统 → 知识问答**，依次发送下面三条消息。
 
-> 什么是死锁？请结合教材解释四个必要条件。
+> 什么是邻接表？
 
-> 用两个进程互相等待资源的例子解释刚才的条件。
+![1797923934761](image/readme_zh/1797923934761.png)![1797924057775](image/readme_zh/1797924057775.png)
 
-> 给我出三道死锁题。
+> 什么是邻接矩阵？
 
 助教检索到教材后，可以展开回答下方的 **教材来源** 查看书名、PDF 页码和原文片段。在聊天中收到题目后，可直接回复 `B`、`我选 B` 或 `对`、`错`。选项字母会直接提交判分，想先看提示时可以回复“给我一点提示”。
 
+> 给我出三道这两者相关的题目。
+
+![1797924337343](image/readme_zh/1797924337343.png)
+
 还可以在 **我的错题** 中点击 **请助教讲解**，或在 **学习报告** 中点击 **请助教制定复习计划**。点击 **新建会话** 可以重新开始当前课程的对话。聊天记忆与未完成的题组保存在内存里，刷新页面或重启服务后可能丢失。
 
-## 5. 下次启动
+### 3.3 个性化教学计划
 
-回到项目根目录，重新激活之前创建的 Python 环境。使用 venv 时执行 `source .venv/bin/activate`，使用 Conda 时执行 `conda activate course-tutor`。
+根据学生在线答题情况以及系统记录的学生学习目标，综合制定。
 
-只做本地练习时，直接运行 `python -m streamlit run app.py`。要继续使用教材问答，请在新终端重新设置密钥和向量库路径。已建好的教材库可以直接复用。
+可以选择直接在多轮对话框中询问助教agent或者在 学习报告 中点击 请助教制定复习计划。
 
-```bash
-read -r -s -p "请输入百炼 API Key " DASHSCOPE_API_KEY
-echo
-export DASHSCOPE_API_KEY
-export COURSE_TUTOR_CHROMA_DIR="$HOME/.local/share/course-tutor/chroma_db"
-python -m streamlit run app.py
-```
+![1797925025348](image/readme_zh/1797925025348.png)
 
-## 常见问题
+![1797925056469](image/readme_zh/1797925056469.png)
 
-| 现象 | 处理方法 |
-| --- | --- |
-| 提示找不到 `app.py` 或 `rag` | 确认终端当前目录同时包含 `app.py` 和 `rag/`，从这里运行 `python -m ...`。 |
-| 提示缺少 Python 模块 | 激活安装依赖时使用的环境，运行 `python -m pip check`，再核对第 1 步的安装命令。 |
-| 提示“对话模型尚未配置” | 在启动应用的终端设置 `DASHSCOPE_API_KEY`，然后重启 Streamlit。可用 `test -n "$DASHSCOPE_API_KEY" && echo "已设置"` 检查密钥是否已填入。 |
-| 能对话，但教材检索不可用 | 核对建库和启动时的 `COURSE_TUTOR_CHROMA_DIR`，确认里面有 `build_manifest.json` 和对应版本目录，并检查向量模型权限。 |
-| 建库提示 `fcntl`、`stat` 或 NFS 错误 | 在 Linux 或 WSL 2 中运行，把向量库目录设在本地磁盘。若用户主目录也是 NFS，请另选持久的本地路径。 |
-| 提示“无法访问学习数据库” | 检查示例库是否存在、运行库目录是否可写。如果设置过 `COURSE_TUTOR_DB`，它应指向已存在的 SQLite 文件。执行 `unset COURSE_TUTOR_DB` 可恢复默认路径。 |
-| 想备份自己的成绩 | 停止使用该运行库的程序后，备份 `~/.local/share/course-tutor/tutor.sqlite3` 或 `COURSE_TUTOR_DB` 指定的文件。 |
+![1797925082966](image/readme_zh/1797925082966.png)
 
-### 下载包缺少 SQLite 示例库时
-
-如果 `database/tutor.sqlite3` 缺失，且 [data/questions/](data/questions/) 中的两份题库 JSON 和 [data/external/](data/external/) 中的六张 CSV 齐全，可以从项目根目录执行以下命令生成示例库。
-
-```bash
-python database/build_db.py --data-dir data --output database/tutor.sqlite3
-```
-
-构建脚本会拒绝覆盖已有数据库或同名同步报告。更新源数据、发布新库及保留已有作答的注意事项见 [SQLite 数据库说明](database/README.md)。项目架构和各阶段实现见 [开发说明](readme.md)。
+综合来说，**CourseTutor-Agent 是一个面向数据结构与算法、计算机操作系统两门课程的个性化智能助教系统。** 项目基于 LangChain 和 LangGraph 构建具备多轮对话与自主工具调用能力的教学 Agent，结合 RAG 检索增强生成技术和 Chroma 向量数据库，实现具有教材来源追溯能力的课程知识问答。通过 SQLite 管理学生档案、习题、知识点及历史学习记录，实现专项练习、自动判题、错题管理、学习统计和薄弱知识点识别。系统能够结合学生学习目标、基础水平及历史作答表现，提供个性化知识讲解、复习建议和针对性练习，并通过 Streamlit 提供可视化交互界面。
