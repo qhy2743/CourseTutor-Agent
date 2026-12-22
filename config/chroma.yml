@@ -1,0 +1,38 @@
+# 向量数据库配置
+collection_name: course_textbooks
+
+persist_directory: chroma_db
+
+# 教材配置
+data_path: data/textbooks
+
+allow_knowledge_file_type: ["pdf"]
+
+# 文本分块配置
+chunk_size: 600
+
+chunk_overlap: 100
+
+separators:
+  - "\n\n"
+  - "\n"
+  - "。"
+  - "！"
+  - "？"
+  - "；"
+  - "，"
+  - " "
+  - ""
+
+# 向量检索配置
+k: 5
+
+# 入库批次大小，作为初始实验值
+batch_size: 10
+
+# 两次向量请求的最短间隔（秒）和每批失败后的重试次数
+request_interval: 0.5
+max_retries: 3
+
+# 建库状态记录
+manifest_path: chroma_db/build_manifest.json

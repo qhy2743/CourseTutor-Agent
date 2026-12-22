@@ -1,0 +1,168 @@
+2026-12-21 08:59:47,159 - agent - INFO - vector_store.py:47 - 开始读取教材：数据结构（C语言版）
+2026-12-21 09:00:16,930 - agent - INFO - vector_store.py:71 - 教材清洗完成：数据结构（C语言版），有效页面数：344
+2026-12-21 09:00:16,949 - agent - INFO - vector_store.py:94 - 文本分块完成，共生成 754 个文本块
+2026-12-21 09:00:16,949 - agent - INFO - vector_store.py:47 - 开始读取教材：计算机操作系统（第四版）
+2026-12-21 09:00:51,843 - agent - INFO - vector_store.py:71 - 教材清洗完成：计算机操作系统（第四版），有效页面数：416
+2026-12-21 09:00:51,900 - agent - INFO - vector_store.py:94 - 文本分块完成，共生成 1030 个文本块
+2026-12-21 09:00:51,901 - agent - INFO - vector_store.py:122 - 全部教材处理完成，共生成 1784 个文本块
+2026-12-21 09:16:11,354 - agent - INFO - build_vector.py:47 - 开始读取教材：数据结构（C语言版）
+2026-12-21 09:16:43,856 - agent - INFO - build_vector.py:71 - 教材清洗完成：数据结构（C语言版），有效页面数：344
+2026-12-21 09:16:43,873 - agent - INFO - build_vector.py:94 - 文本分块完成，共生成 754 个文本块
+2026-12-21 09:16:43,873 - agent - INFO - build_vector.py:47 - 开始读取教材：计算机操作系统（第四版）
+2026-12-21 09:17:20,994 - agent - INFO - build_vector.py:71 - 教材清洗完成：计算机操作系统（第四版），有效页面数：416
+2026-12-21 09:17:21,014 - agent - INFO - build_vector.py:94 - 文本分块完成，共生成 1030 个文本块
+2026-12-21 09:17:21,015 - agent - INFO - build_vector.py:122 - 全部教材处理完成，共生成 1784 个文本块
+2026-12-21 09:17:56,510 - agent - INFO - build_vector.py:47 - 开始读取教材：数据结构（C语言版）
+2026-12-21 09:18:27,940 - agent - INFO - build_vector.py:71 - 教材清洗完成：数据结构（C语言版），有效页面数：344
+2026-12-21 09:18:27,958 - agent - INFO - build_vector.py:94 - 文本分块完成，共生成 754 个文本块
+2026-12-21 09:18:27,958 - agent - INFO - build_vector.py:47 - 开始读取教材：计算机操作系统（第四版）
+2026-12-21 09:19:03,114 - agent - INFO - build_vector.py:71 - 教材清洗完成：计算机操作系统（第四版），有效页面数：416
+2026-12-21 09:19:03,136 - agent - INFO - build_vector.py:94 - 文本分块完成，共生成 1030 个文本块
+2026-12-21 09:19:03,136 - agent - INFO - build_vector.py:122 - 全部教材处理完成，共生成 1784 个文本块
+2026-12-21 11:01:30,692 - agent - INFO - build_vector.py:47 - 开始读取教材：数据结构（C语言版）
+2026-12-21 11:02:00,058 - agent - INFO - build_vector.py:71 - 教材清洗完成：数据结构（C语言版），有效页面数：344
+2026-12-21 11:02:00,076 - agent - INFO - build_vector.py:94 - 文本分块完成，共生成 754 个文本块
+2026-12-21 11:02:00,076 - agent - INFO - build_vector.py:47 - 开始读取教材：计算机操作系统（第四版）
+2026-12-21 11:02:35,761 - agent - INFO - build_vector.py:71 - 教材清洗完成：计算机操作系统（第四版），有效页面数：416
+2026-12-21 11:02:35,780 - agent - INFO - build_vector.py:94 - 文本分块完成，共生成 1030 个文本块
+2026-12-21 11:02:35,781 - agent - INFO - build_vector.py:122 - 全部教材处理完成，共生成 1784 个文本块
+2026-12-21 11:07:52,140 - agent - INFO - build_vector.py:47 - 开始读取教材：数据结构（C语言版）
+2026-12-21 11:08:23,067 - agent - INFO - build_vector.py:71 - 教材清洗完成：数据结构（C语言版），有效页面数：344
+2026-12-21 11:08:23,082 - agent - INFO - build_vector.py:94 - 文本分块完成，共生成 754 个文本块
+2026-12-21 11:08:23,083 - agent - INFO - build_vector.py:47 - 开始读取教材：计算机操作系统（第四版）
+2026-12-21 11:08:56,420 - agent - INFO - build_vector.py:71 - 教材清洗完成：计算机操作系统（第四版），有效页面数：416
+2026-12-21 11:08:56,442 - agent - INFO - build_vector.py:94 - 文本分块完成，共生成 1030 个文本块
+2026-12-21 11:08:56,443 - agent - INFO - build_vector.py:122 - 全部教材处理完成，共生成 1784 个文本块
+2026-12-21 11:24:53,383 - agent - INFO - build_vector.py:47 - 开始读取教材：数据结构（C语言版）
+2026-12-21 11:25:22,173 - agent - INFO - build_vector.py:71 - 教材清洗完成：数据结构（C语言版），有效页面数：344
+2026-12-21 11:25:22,191 - agent - INFO - build_vector.py:94 - 文本分块完成，共生成 754 个文本块
+2026-12-21 11:25:22,191 - agent - INFO - build_vector.py:47 - 开始读取教材：计算机操作系统（第四版）
+2026-12-21 11:25:56,607 - agent - INFO - build_vector.py:71 - 教材清洗完成：计算机操作系统（第四版），有效页面数：416
+2026-12-21 11:25:56,625 - agent - INFO - build_vector.py:94 - 文本分块完成，共生成 1030 个文本块
+2026-12-21 11:25:56,626 - agent - INFO - build_vector.py:122 - 全部教材处理完成，共生成 1784 个文本块
+2026-12-21 12:17:22,307 - agent - INFO - build_vector.py:47 - 开始读取教材：数据结构（C语言版）
+2026-12-21 12:17:52,256 - agent - INFO - build_vector.py:71 - 教材清洗完成：数据结构（C语言版），有效页面数：344
+2026-12-21 12:17:52,261 - agent - INFO - build_vector.py:47 - 开始读取教材：计算机操作系统（第四版）
+2026-12-21 12:18:31,565 - agent - INFO - build_vector.py:71 - 教材清洗完成：计算机操作系统（第四版），有效页面数：416
+2026-12-21 12:22:09,869 - agent - INFO - build_vector.py:107 - 文本分块完成，共生成 820 个文本块
+2026-12-21 12:22:09,985 - agent - INFO - build_vector.py:107 - 文本分块完成，共生成 1204 个文本块
+2026-12-21 12:22:24,096 - agent - INFO - build_vector.py:107 - 文本分块完成，共生成 820 个文本块
+2026-12-21 12:22:24,209 - agent - INFO - build_vector.py:107 - 文本分块完成，共生成 1204 个文本块
+2026-12-21 12:22:57,481 - agent - INFO - build_vector.py:50 - 开始读取教材：数据结构（C语言版）
+2026-12-21 12:23:26,342 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 5 个文本块
+2026-12-21 12:23:26,358 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 2 个文本块
+2026-12-21 12:23:26,368 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 11 个文本块
+2026-12-21 12:23:26,377 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 5 个文本块
+2026-12-21 12:23:26,385 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 1 个文本块
+2026-12-21 12:23:28,496 - agent - INFO - build_vector.py:74 - 教材清洗完成：数据结构（C语言版），有效页面数：344
+2026-12-21 12:23:28,541 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 820 个文本块
+2026-12-21 12:23:28,541 - agent - INFO - build_vector.py:50 - 开始读取教材：计算机操作系统（第四版）
+2026-12-21 12:24:03,727 - agent - INFO - build_vector.py:74 - 教材清洗完成：计算机操作系统（第四版），有效页面数：416
+2026-12-21 12:24:03,786 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 1202 个文本块
+2026-12-21 12:24:03,787 - agent - INFO - build_vector.py:142 - 全部教材处理完成，共生成 2022 个文本块
+2026-12-21 12:25:37,465 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 820 个文本块
+2026-12-21 12:25:37,582 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 1202 个文本块
+2026-12-21 12:25:40,411 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 5 个文本块
+2026-12-21 12:25:40,421 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 2 个文本块
+2026-12-21 12:25:40,430 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 3 个文本块
+2026-12-21 12:25:40,440 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 11 个文本块
+2026-12-21 12:25:40,449 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 5 个文本块
+2026-12-21 12:25:40,458 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 1 个文本块
+2026-12-21 12:45:40,024 - agent - INFO - build_vector.py:50 - 开始读取教材：数据结构（C语言版）
+2026-12-21 12:46:09,371 - agent - INFO - build_vector.py:74 - 教材清洗完成：数据结构（C语言版），有效页面数：344
+2026-12-21 12:46:09,417 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 820 个文本块
+2026-12-21 12:46:09,417 - agent - INFO - build_vector.py:50 - 开始读取教材：计算机操作系统（第四版）
+2026-12-21 12:46:43,572 - agent - INFO - build_vector.py:74 - 教材清洗完成：计算机操作系统（第四版），有效页面数：416
+2026-12-21 12:46:43,633 - agent - INFO - build_vector.py:115 - 文本分块完成，共生成 1202 个文本块
+2026-12-21 12:46:43,634 - agent - INFO - build_vector.py:142 - 全部教材处理完成，共生成 2022 个文本块
+2026-12-21 13:10:08,052 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_student_info
+2026-12-21 13:10:08,053 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_student_info
+2026-12-21 13:10:08,097 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_student_info
+2026-12-21 13:10:08,098 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_student_info
+2026-12-21 13:10:12,298 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 search_textbook
+2026-12-21 13:10:12,307 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 search_textbook
+2026-12-21 13:10:12,340 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 search_textbook
+2026-12-21 13:11:28,621 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_questions
+2026-12-21 13:11:28,623 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_questions
+2026-12-21 13:11:28,624 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 check_answer
+2026-12-21 13:11:28,630 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 check_answer
+2026-12-21 13:11:28,655 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_questions
+2026-12-21 13:11:28,656 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_questions
+2026-12-21 13:11:28,677 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_questions
+2026-12-21 13:11:28,679 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_questions
+2026-12-21 13:11:28,679 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 check_answer
+2026-12-21 13:11:28,679 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 check_answer
+2026-12-21 13:11:28,680 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 check_answer
+2026-12-21 13:11:28,682 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 check_answer
+2026-12-21 13:11:28,684 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 check_answer
+2026-12-21 13:11:28,692 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 check_answer
+2026-12-21 13:11:28,692 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 check_answer
+2026-12-21 13:11:28,724 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_questions
+2026-12-21 13:11:28,725 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_questions
+2026-12-21 13:11:28,726 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_questions
+2026-12-21 13:11:28,726 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_courses
+2026-12-21 13:11:28,727 - agent.tools.middleware - ERROR - middleware.py:25 - get_courses 数据库异常 OperationalError
+2026-12-21 13:11:28,750 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_mistakes
+2026-12-21 13:11:28,751 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_mistakes
+2026-12-21 13:11:28,752 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_chapter_report
+2026-12-21 13:11:28,753 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_chapter_report
+2026-12-21 13:11:28,754 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_knowledge_report
+2026-12-21 13:11:28,755 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_knowledge_report
+2026-12-21 13:11:28,756 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_knowledge_report
+2026-12-21 13:11:28,757 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_knowledge_report
+2026-12-21 13:11:28,758 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_weak_points
+2026-12-21 13:11:28,759 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_weak_points
+2026-12-21 13:11:28,839 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_student_info
+2026-12-21 13:11:28,840 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_student_info
+2026-12-21 13:11:28,841 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_courses
+2026-12-21 13:11:28,842 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_courses
+2026-12-21 13:11:28,842 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 get_knowledge_points
+2026-12-21 13:11:28,843 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 get_knowledge_points
+2026-12-21 13:11:28,875 - agent.tools.middleware - INFO - middleware.py:21 - 调用课程工具 search_textbook
+2026-12-21 13:11:28,875 - agent.tools.middleware - INFO - middleware.py:32 - 完成课程工具 search_textbook
+2026-12-21 13:12:50,111 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_questions
+2026-12-21 13:12:50,113 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_questions
+2026-12-21 13:12:50,114 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 check_answer
+2026-12-21 13:12:50,119 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 check_answer
+2026-12-21 13:12:50,143 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_questions
+2026-12-21 13:12:50,145 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_questions
+2026-12-21 13:12:50,166 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_questions
+2026-12-21 13:12:50,167 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_questions
+2026-12-21 13:12:50,168 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 check_answer
+2026-12-21 13:12:50,168 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 check_answer
+2026-12-21 13:12:50,169 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 check_answer
+2026-12-21 13:12:50,171 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 check_answer
+2026-12-21 13:12:50,173 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 check_answer
+2026-12-21 13:12:50,182 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 check_answer
+2026-12-21 13:12:50,182 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 check_answer
+2026-12-21 13:12:50,214 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_questions
+2026-12-21 13:12:50,215 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_questions
+2026-12-21 13:12:50,216 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_questions
+2026-12-21 13:12:50,216 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_courses
+2026-12-21 13:12:50,217 - agent.tools.middleware - ERROR - middleware.py:28 - get_courses 数据库异常 OperationalError
+2026-12-21 13:12:50,240 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_mistakes
+2026-12-21 13:12:50,242 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_mistakes
+2026-12-21 13:12:50,242 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_chapter_report
+2026-12-21 13:12:50,244 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_chapter_report
+2026-12-21 13:12:50,244 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_knowledge_report
+2026-12-21 13:12:50,246 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_knowledge_report
+2026-12-21 13:12:50,246 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_knowledge_report
+2026-12-21 13:12:50,248 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_knowledge_report
+2026-12-21 13:12:50,248 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_weak_points
+2026-12-21 13:12:50,249 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_weak_points
+2026-12-21 13:12:50,330 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_student_info
+2026-12-21 13:12:50,330 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_student_info
+2026-12-21 13:12:50,331 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_courses
+2026-12-21 13:12:50,332 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_courses
+2026-12-21 13:12:50,332 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_knowledge_points
+2026-12-21 13:12:50,333 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_knowledge_points
+2026-12-21 13:12:50,364 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 search_textbook
+2026-12-21 13:12:50,364 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 search_textbook
+2026-12-21 13:12:50,643 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_courses
+2026-12-21 13:12:50,644 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_courses
+2026-12-21 13:12:50,647 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_questions
+2026-12-21 13:12:50,649 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_questions
+2026-12-21 13:14:01,950 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 get_questions
+2026-12-21 13:14:01,953 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 get_questions
+2026-12-21 13:14:01,979 - agent.tools.middleware - INFO - middleware.py:24 - 调用课程工具 check_answer
+2026-12-21 13:14:01,986 - agent.tools.middleware - INFO - middleware.py:35 - 完成课程工具 check_answer

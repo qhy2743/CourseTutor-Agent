@@ -1,0 +1,82 @@
+{
+  "total_chunks": 2022,
+  "books": {
+    "DS_BOOK_01": {
+      "pages": 344,
+      "chunks": 820,
+      "types": {
+        "front_matter": 15,
+        "body": 771,
+        "back_matter": 34
+      },
+      "distinct_headings": {
+        "chapter": 12,
+        "section": 65,
+        "subsection": 82
+      },
+      "min_length": 12,
+      "max_length": 600,
+      "mean_length": 429.4,
+      "shorter_than_50": 7,
+      "short_body_chunks": [
+        "DS_BOOK_01_P0073_C000",
+        "DS_BOOK_01_P0083_C000",
+        "DS_BOOK_01_P0131_C001",
+        "DS_BOOK_01_P0136_C000",
+        "DS_BOOK_01_P0145_C001",
+        "DS_BOOK_01_P0205_C000",
+        "DS_BOOK_01_P0266_C002"
+      ],
+      "numbering_warnings": []
+    },
+    "OS_BOOK_01": {
+      "pages": 416,
+      "chunks": 1202,
+      "types": {
+        "front_matter": 11,
+        "body": 1159,
+        "exercises": 27,
+        "back_matter": 5
+      },
+      "distinct_headings": {
+        "chapter": 12,
+        "section": 76,
+        "subsection": 274
+      },
+      "min_length": 18,
+      "max_length": 600,
+      "mean_length": 387.1,
+      "shorter_than_50": 16,
+      "short_body_chunks": [
+        "OS_BOOK_01_P0023_C000",
+        "OS_BOOK_01_P0029_C000",
+        "OS_BOOK_01_P0053_C000",
+        "OS_BOOK_01_P0085_C001",
+        "OS_BOOK_01_P0127_C001",
+        "OS_BOOK_01_P0149_C000",
+        "OS_BOOK_01_P0157_C002",
+        "OS_BOOK_01_P0187_C003",
+        "OS_BOOK_01_P0189_C000",
+        "OS_BOOK_01_P0208_C000",
+        "OS_BOOK_01_P0217_C003",
+        "OS_BOOK_01_P0244_C000",
+        "OS_BOOK_01_P0306_C000",
+        "OS_BOOK_01_P0306_C003",
+        "OS_BOOK_01_P0336_C000",
+        "OS_BOOK_01_P0349_C000"
+      ],
+      "numbering_warnings": [
+        {
+          "pdf_page": 313,
+          "heading": "9.6.5 Linux系统调用",
+          "expected": "9.6.3"
+        },
+        {
+          "pdf_page": 341,
+          "heading": "10.5.3 死锁",
+          "expected": "10.5.4"
+        }
+      ]
+    }
+  }
+}

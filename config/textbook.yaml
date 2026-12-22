@@ -1,0 +1,14 @@
+textbooks:
+  - course_id: C001
+    course_name: 数据结构与算法
+    book_id: DS_BOOK_01
+    book_name: 数据结构（C语言版）
+    author: 严蔚敏、吴伟民
+    filename: 《数据结构（C语言版）》严蔚敏 吴伟民_OCR.pdf
+
+  - course_id: C002
+    course_name: 计算机操作系统
+    book_id: OS_BOOK_01
+    book_name: 计算机操作系统（第四版）
+    author: 汤小丹
+    filename: 《计算机操作系统（第四版）》汤小丹_OCR.pdf
